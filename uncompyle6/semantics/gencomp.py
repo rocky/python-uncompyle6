@@ -590,7 +590,11 @@ class ComprehensionMixin:
             if tree[0] in ("dom_start", "dom_start_opt"):
                 tree = tree[1]
 
-        while len(tree) == 1 or (tree in ("stmt", "sstmt", "return", "return_expr")):
+        while (
+            len(tree) == 1
+            or tree in ("stmt", "sstmt", "return", "return_expr")
+            or (node == "list_comp" and tree == "return_expr_lambda")
+        ):
             self.prec = 100
             tree = tree[1] if tree[0] in ("dom_start", "dom_start_opt") else tree[0]
         return tree
